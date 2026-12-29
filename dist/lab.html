@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>Airbeep Lab · Signal explorer</title>
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./lab.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg viewBox="0 0 32 32"><path d="M5 14v4m5-9v14m6-19v24m6-18v16m5-8v4"/></svg>AIRBEEP</a>
+  <nav><a href="./demo">Try demo</a><a href="./">Back to app ↗</a></nav>
+</header>
+<main>
+  <div class="heading">
+    <div><h1>Airbeep <em>Lab</em></h1><p>Change the signal. See what the receiver can recover.</p></div>
+    <span class="tag">Silent simulation</span>
+  </div>
+  <section class="source" aria-label="Experiment">
+    <label>Message<textarea id="message" dir="auto" rows="1" spellcheck="false" autocomplete="off" aria-describedby="fit">Hello World</textarea></label>
+    <label>Sound<select id="tone"></select></label>
+    <button id="run">Run test <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+  </section>
+  <div class="examples"><span id="fit"></span><button data-sample="0">Short</button><button data-sample="1">Link</button><button data-sample="2">Repeat</button><button data-sample="3">Multilingual</button></div>
+  <div class="workbench">
+    <section class="scope panel" aria-label="Signal explorer">
+      <div class="row">
+        <h2>Signal explorer</h2>
+        <div class="tabs" role="group" aria-label="Chart">
+          <button aria-pressed="true">Spectrogram</button><button aria-pressed="false">Waveform</button><button aria-pressed="false">Spectrum</button>
+        </div>
+      </div>
+      <div id="chart">
+        <div id="yAxis"></div>
+        <canvas id="plot" aria-label="Simulated audio. Scrub the time slider for a frequency reading."></canvas>
+        <div id="xAxis"></div>
+      </div>
+      <div class="row legend">
+        <span id="heat">Quiet <i></i> Loud</span>
+        <span id="lines" hidden><b>●</b> Original &nbsp; <b>●</b> Received</span>
+        <output id="peak"></output>
+      </div>
+      <div class="transport">
+        <button id="scan" title="Sweep through the signal in slow motion">Scan</button>
+        <input type="range" id="seek" aria-label="Inspect time" min="0" max="1000" value="330">
+        <output id="cursor"></output>
+      </div>
+      <div class="stats">
+        <div>Sound length<strong id="length">—</strong></div>
+        <div title="Signal energy compared with the simulated changes">Signal / error<strong id="ratio">—</strong></div>
+        <div>Decode time<strong id="latency">—</strong></div>
+      </div>
+      <div id="receipt" role="status" aria-atomic="true">
+        <div><span id="light"></span><strong id="verdict">Preparing</strong></div>
+        <div id="decoded" dir="auto"></div><p id="reason"></p>
+      </div>
+    </section>
+    <section class="panel rig" aria-label="Simulated conditions">
+      <div class="row"><h2>Conditions</h2><button id="reset">Reset</button></div>
+      <div id="presets" role="group" aria-label="Presets"></div>
+      <div id="knobs"></div>
+      <div class="row switch"><label for="auto">Run automatically</label><input type="checkbox" id="auto" checked></div>
+      <button id="random">New noise pattern</button>
+    </section>
+  </div>
+  <section class="panel pipeline">
+    <div class="row"><h2>Inside the message</h2><small>Select a step to inspect it</small></div>
+    <div id="steps" role="group" aria-label="Processing steps"></div>
+    <p id="explanation"></p>
+    <pre id="bytes" tabindex="0" aria-label="Bytes in hexadecimal"></pre>
+  </section>
+  <section class="panel compare">
+    <div class="row"><h2>Compare all six sounds</h2><button id="compare">Run comparison</button></div>
+    <p id="compareHint" role="status">One message and one noise pattern. Each sound gets one simulated attempt.</p>
+    <div id="race"></div>
+  </section>
+  <details class="panel">
+    <summary>Real device benchmarks</summary>
+    <p>Historical desk tests from a laptop speaker to a OnePlus 15R in Brave. Timing ran from playback start to the phone’s exact-match report over USB. These measurements exclude setup, acceptance and the reply.</p>
+    <table><thead><tr><th>Tested sound</th><th>Exact</th><th>Verification</th></tr></thead>
+    <tbody><tr><td>Bloom · v15</td><td>8 / 8</td><td>936–961 ms</td></tr>
+    <tr><td>Dew · v15</td><td>8 / 8</td><td>924–968 ms</td></tr>
+    <tr><td>Drift · v15</td><td>8 / 8</td><td>933–953 ms</td></tr>
+    <tr><td>Bankai · v16 quieter mix</td><td>11 / 12</td><td>944–971 ms</td></tr></tbody></table>
+    <p>Bankai missed one long message in these two runs. Including experimental settings, 39 of 61 attempts verified. Other phones, rooms and distances may give different results.</p>
+  </details>
+  <details class="panel">
+    <summary>How the simulation works</summary>
+    <p>The Lab runs locally without playing audio, using a microphone or saving your text. The real Airbeep encoder generates 48 kHz audio. A separate decoder gets only the modified samples. Text and transfer ID must match exactly.</p>
+    <p>Strength scales the source. Echo adds reflections at 12, 31 and 56 ms. Noise mixes in a repeatable random signal. Interference adds a wavering tone. Distortion lowers the clipping threshold. Missing audio silences a central interval. Percentages are model settings, not physical distance or room measurements.</p>
+    <p>The spectrogram shows frequency over time. The waveform shows amplitude. Spectrum shows frequencies around the selected time using a 1,024-sample window. Signal / error compares the scaled original with all changes. Decode time is local processing time, not physical delivery time.</p>
+  </details>
+</main>
+<script type="module" src="./lab.mjs"></script>
+</body>
+</html>

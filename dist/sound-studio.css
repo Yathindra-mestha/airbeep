@@ -1,0 +1,68 @@
+#preferences{width:670px;max-width:94vw;padding:0 24px 24px;background:#141415;overscroll-behavior:contain}
+#preferences>.row:first-child{
+  position:sticky;top:0;z-index:3;margin-bottom:18px;padding:14px 0;
+  background:#141415;border-bottom:1px solid var(--line)
+}
+#prefTitle{font-size:19px;letter-spacing:-.5px;margin:0}
+#sounds{margin:0 0 16px;min-width:0}
+#sounds legend{padding:0;margin:0;font-size:25px;letter-spacing:-.9px}
+.studioIntro,#sounds p{font-size:14px;line-height:1.45;color:#b9b8bf;margin:6px 0}
+#toneList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.toneCard{
+  position:relative;isolation:isolate;min-width:0;border:1px solid #36363a;border-radius:18px;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--tone) 6%,#1c1c1e),#1b1b1e 75%);
+  transition:background-color .16s,border-color .16s
+}
+.toneCard:has(:checked){
+  border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);
+  background:color-mix(in srgb,var(--accent) 8%,#1d1d20)
+}
+.toneCard label{cursor:pointer;padding:15px 14px 13px;margin:0;display:grid;gap:6px;font-weight:400}
+.toneName{display:flex;align-items:center;gap:8px;padding-right:46px;line-height:1.3}
+.toneName strong{font-size:17px;letter-spacing:-.4px}
+.toneName input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--accent);cursor:pointer}
+.toneCaption{font-size:13px;color:#c9c8cd;line-height:1.3;padding-right:44px;min-height:2.6em}
+.toneLength{font:12px/1.4 ui-monospace,monospace;color:#d4d3da;font-variant-numeric:tabular-nums}
+.tonePlot{display:block;position:relative;height:34px;color:var(--tone)}
+.tonePlot svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:2.4}
+.tonePlot svg:first-child{opacity:.84}
+.isPlaying .tonePlot svg:first-child{opacity:.35}
+.tonePlot svg:last-child{clip-path:inset(0 calc(100% - var(--played,0%)) 0 0);filter:brightness(1.45)}
+.toneCard .tonePlay{
+  position:absolute;top:11px;right:11px;z-index:2;width:44px;height:44px;min-height:44px;padding:0;
+  border-radius:50%;color:var(--tone);border:1px solid color-mix(in srgb,var(--tone) 32%,transparent);
+  background:color-mix(in srgb,var(--tone) 11%,#161618)
+}
+.tonePlay svg{fill:currentColor;stroke:none;width:22px;height:22px}
+.tonePlay rect,.isPlaying .tonePlay path{display:none}
+.isPlaying .tonePlay rect{display:block}
+.isPlaying .tonePlay{background:var(--tone);color:#151516}
+.toneCard:has(input:focus-visible),.tonePlay:focus-visible{outline:2px solid white;outline-offset:3px}
+.toneCard:has(input:focus-visible){scroll-margin-top:86px}
+#bankaiScene{
+  display:none;position:absolute;pointer-events:none;left:3px;top:3px;width:calc(100% - 6px);height:calc(100% - 6px);
+  background:#0c0509;border-radius:15px
+}
+.toneCard.showScene #bankaiScene{display:block}
+#sampleStatus{font-weight:600;font-size:14px;color:var(--accent)}
+@media(hover:hover){.toneCard:hover:not(:has(:checked)){border-color:var(--tone)}}
+@media(max-width:630px){
+  #preferences{padding:0 16px 18px}
+  #preferences>.row:first-child{padding:8px 0;margin-bottom:12px}
+  #toneList{grid-template-columns:minmax(0,1fr);gap:9px}
+  .toneCard label{grid-template-columns:1fr auto;padding:12px 64px 11px 12px;gap:4px 8px}
+  .toneName{padding:0}
+  .toneName strong{font-size:15px}
+  .toneCaption{grid-column:1/-1;min-height:0;font-size:12px;padding:0}
+  .tonePlot{grid-column:1/-1;height:24px}
+  .toneLength{grid-column:2;grid-row:1;align-self:center;font-size:11px}
+  .toneCard .tonePlay{top:calc(50% - 22px)}
+}
+@media(max-width:400px){
+  .toneCard label{grid-template-columns:minmax(0,1fr)}
+  .toneLength{grid-column:1;grid-row:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .toneCard{transition:none}
+  .tonePlot svg:last-child,.toneCard.showScene #bankaiScene{display:none}
+}

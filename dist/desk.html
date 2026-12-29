@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0c0b">
+<title>Airbeep · Share through sound</title>
+<link rel="stylesheet" href="./style.css">
+<header>
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14v4m5-9v14m6-19v24m6-18v12m5-8v4"/></svg>AIRBEEP</div>
+<a style="color:white" href="./">Home</a><button id="guide"><span>?</span> Test guide</button>
+</header>
+<main>
+<section>
+<div class="tag">Stage 2 &nbsp; / &nbsp; Receiver 6</div>
+<h1 id="title" aria-live="polite">Share through sound</h1>
+<div id="wave" aria-hidden="true"></div>
+<div aria-live="polite" id="status">Send the test message <b>Hello World</b> to a nearby device.</div>
+<div id="actions">
+<button id="send" disabled><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3"/></svg>Send</button>
+<button id="receive" disabled><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>Receive</button>
+<button id="stop" hidden>Stop</button>
+<button id="back" hidden>Back</button>
+<button id="retry" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 1 6"/></svg>Retry</button>
+</div>
+</section>
+</main>
+<footer><label>Send sound <select id="sound"><option value="soft">Soft</option><option value="original">Original (louder)</option></select></label><span>2.90 s</span></footer>
+<dialog>
+<h2>Test verification and retry</h2>
+<ol>
+<li>Open this page on both devices. Keep both screens awake and the tabs visible.</li>
+<li>Turn off Wi-Fi, Bluetooth and mobile data. Stay on this page.</li>
+<li>On Android, tap <b>Receive</b> and allow microphone access. Audio is processed locally and never saved.</li>
+<li>On the laptop, use <b>Soft</b> for a quieter sound. The phone recognizes either sound automatically.</li>
+<li>When the phone says Listening, tap <b>Send</b> on the laptop. If the test fails, tap <b>Retry</b> on the phone before sending again.</li>
+<li>Look for <b>Hello World</b> and <b>Message verified</b> on the phone. If verification fails, the message stays hidden.</li>
+</ol>
+<button id="close">Got it</button>
+</dialog>
+<script type="module" src="./desk.mjs"></script>
+</html>
+

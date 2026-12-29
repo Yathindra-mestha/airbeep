@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>Single-device demo · Airbeep</title>
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./" aria-label="Airbeep home"><svg viewBox="0 0 32 32"><path d="M5 14v4m5-9v14m6-19v24m6-18v16m5-8v4"/></svg>AIRBEEP</a>
+  <a class="home" href="./">← Back to Airbeep</a>
+</header>
+<main>
+  <div class="intro">
+    <div><span class="kicker">Single-device demo</span>
+    <h1>See sound <em>travel.</em></h1></div>
+    <p>Two simulated devices, one browser. Airbeep turns your text into sound and decodes it without a microphone.</p>
+  </div>
+  <section class="console" aria-label="Sound transfer simulation">
+    <div class="toolbar">
+      <span class="state" id="state" role="status">Ready to send</span>
+      <div class="switches">
+        <button id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+        <button id="speaker" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="volume" d="m16 9 6 6m0-6-6 6"/></svg><span>Silent</span></button>
+      </div>
+    </div>
+    <p id="warning" hidden>Sound on. Nearby devices could decode your message. Use sample text or public information only.</p>
+    <div class="stage">
+      <div class="laptop">
+        <div class="screen">
+          <div class="deviceLabel"><span>01 / Laptop</span><span id="kind">Text</span></div>
+          <textarea id="draft" rows="3" dir="auto" aria-label="Demo message" aria-describedby="fit" spellcheck="false" autocomplete="off" placeholder="Type your message">Hello World</textarea>
+          <div class="samples" aria-label="Sample messages">
+            <button data-example="0">Hello</button><button data-example="1">Link</button><button data-example="2">Emoji</button><button data-example="3">Repeat</button>
+          </div>
+          <button id="send" class="primary"><span>Send demo</span><svg viewBox="0 0 24 24"><path d="M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3"/></svg></button>
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="air" id="air">
+        <canvas id="signal" aria-hidden="true"></canvas>
+        <div id="flight" aria-hidden="true">Sound wave</div>
+      </div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="deviceLabel">02 / Phone</div>
+        <div class="inbox">
+          <div id="badge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 14v4m6-9v14m6-19v24m6-18v12m6-8v4"/></svg></div>
+          <strong id="phoneState">Waiting</strong>
+          <div id="output" dir="auto" tabindex="0" hidden></div>
+          <span id="phoneHint">Virtual receiver</span>
+        </div>
+      </div>
+    </div>
+    <div class="transport">
+      <button id="slow" disabled>¼× replay</button>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Inspect the transmitted sound" disabled>
+      <output id="time">0.000 s</output>
+    </div>
+    <div class="controls">
+      <div class="choice"><strong>Choose a sound</strong><span id="fit" role="status"></span></div>
+      <div id="tones" role="group" aria-label="Demo sounds"></div>
+    </div>
+  </section>
+  <section class="metrics" aria-label="Message statistics">
+    <div><span>Original</span><strong id="original">—</strong></div>
+    <div><span>Encoded text</span><strong id="packed">—</strong><small id="saving"></small></div>
+    <div><span>Sound length</span><strong id="seconds">—</strong></div>
+    <div><span>Decode time</span><strong id="elapsed">—</strong></div>
+  </section>
+  <div class="explain">
+    <p id="note">Edit the laptop message or pick a sample. Try Repeat to see lossless compression.</p>
+    <a href="./">Try two real devices ↗</a>
+  </div>
+  <details><summary>How does the demo work?</summary>
+    <p>The sender packs your exact text into audio. A separate decoder receives only those audio samples. The virtual phone reveals the result after the message and transfer ID match. Silent mode keeps the signal in memory. Sound on also plays that same signal through your speakers.</p>
+    <p>Sound length is the duration of the audio. Decode time measures local processing, which can run during playback. Neither measures delivery between real devices. Replay and scrubbing are silent visual tools.</p>
+  </details>
+</main>
+<script type="module" src="./demo.mjs"></script>
+</body>
+</html>

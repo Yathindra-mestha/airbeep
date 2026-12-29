@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0c0b">
+<title>Airbeep · Pair devices</title>
+<link rel="stylesheet" href="./screen.css">
+<style>
+section{width:min(91vw,510px);margin:auto}h1{font-size:clamp(2rem,6vw,3rem)}
+input,output{display:block;padding:14px;width:100%;border-radius:12px;background:#211e1b;border:1px solid #514335;font:18px monospace;color:white;margin:8px auto 20px;overflow-wrap:anywhere}
+output{color:var(--accent);font-size:21px;line-height:1.6;user-select:all}
+#actions{width:100%;margin-top:18px}a{text-decoration:none}#content{line-height:1.6}
+textarea{margin:8px auto}footer{justify-content:center}#content p{white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head>
+<body>
+<header><div class="logo">AIRBEEP</div><a href="./">Home</a></header>
+<main><section>
+<div id="eyebrow">Pair devices · Experimental</div>
+<h1 id="title" aria-live="polite">One-time pairing</h1>
+<p id="status" aria-live="polite"></p>
+<div id="content"></div><div id="actions"></div>
+<p id="notice" role="status"></p>
+</section></main>
+<footer>Airbeep · v17 · No message history</footer>
+<script type="module" src="./pair.mjs"></script>
+</body></html>

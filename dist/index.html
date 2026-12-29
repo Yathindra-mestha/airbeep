@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0b">
+<title>Airbeep · Share through sound</title>
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./screen.css">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./sound-studio.css">
+<link rel="stylesheet" href="./rescue.css">
+</head>
+<body data-screen="home">
+<header>
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14v4m5-9v16m6-19v24m6-18v16m5-8v4"/></svg>AIRBEEP</div>
+<nav aria-label="Tools">
+<a class="link" id="labLink" href="./lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10"/></svg>Lab</a>
+<button id="history" hidden>History</button>
+<button id="guide" aria-label="How to use Airbeep"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.65 2.65 0 1 1 4.1 2.2C12.3 12 12 12.4 12 13.5m0 3h.01"/></svg>How it works</button>
+<button id="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M10 3h4l.6 2 2 .9 1.9-.8 2.5 3.5-1.4 1.7v3.4l1.4 1.7-2.5 3.5-1.9-.8-2 .9-.6 2h-4l-.6-2-2-.9-1.9.8L3 15.4l1.4-1.7v-3.4L3 8.6l2.5-3.5 1.9.8 2-.9Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+</nav>
+</header>
+<main>
+<section><div id="panel">
+<div id="eyebrow">Nearby sharing</div>
+<h1 id="title" aria-live="polite">Share through sound</h1>
+
+<p id="status" aria-live="polite">Loading Airbeep…</p>
+<div id="meter" hidden>Mic level <meter id="inputLevel" aria-label="Microphone input level" min="0" max="1" value="0"></meter><span id="clock" hidden></span></div>
+<div id="compose" hidden>
+<div class="draftHeading"><label for="text">Message</label><span id="characters"></span></div>
+<div class="draftBox">
+<div class="draftType"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="kindIcon"/></svg><strong id="kind"></strong><bdi id="domain"></bdi></div>
+<textarea id="text" rows="3" dir="auto" placeholder="Type or paste a message" autocomplete="off" spellcheck="false" aria-describedby="kind count warning"></textarea>
+<div class="draftTools">
+<button class="link" id="sample">Use Hello World</button>
+<button class="link" id="undoDraft" hidden>Undo</button>
+<button class="link" id="pasteDraft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M8 3h8v5H8zM9 12h6M9 16h4"/></svg>Paste</button>
+<button class="link" id="clearDraft" hidden>Clear</button>
+</div></div>
+<p id="draftFeedback" role="status"></p>
+<div id="capacity" aria-hidden="true"><div></div></div>
+<div class="draftStatus"><span id="count" role="status"></span><span id="soundTime"></span></div>
+<details id="draftDetails"><summary>Message size</summary><div id="sizeInfo"></div></details>
+<p class="warning" id="warning">Anyone nearby can hear and decode this sound. Don’t send passwords or private information.</p>
+</div>
+<div id="receivedCard" hidden>
+  <div class="receivedType"><svg aria-hidden="true" viewBox="0 0 24 24"><path id="receivedIcon"/></svg><strong id="receivedKind"></strong></div>
+  <div id="message" dir="auto" tabindex="0" aria-labelledby="receivedKind"></div>
+  <p id="destination" dir="auto" hidden></p>
+  <div class="receivedTools">
+    <button id="useMessage" hidden></button>
+    <button id="copyMessage">Copy</button>
+    <button id="shareMessage" hidden>Share</button>
+  </div>
+</div>
+<button id="dialogue" hidden></button>
+<div id="rescue" hidden></div>
+<div id="actions"></div>
+<a id="tryDemo" class="link" href="./demo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>Try demo</a>
+<a id="paired" class="link" href="./pair"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="11" rx="2"/><path d="M5 19h4m-2-4v4"/><rect x="12" y="9" width="10" height="12" rx="2" fill="var(--bg)"/><path d="M16 18h2"/></svg>Pair devices <small>Beta</small></a>
+<p id="notice" role="status"></p>
+</div>
+<div id="wave">
+<div id="stage">
+<div id="hint">Drag to shape</div>
+<canvas id="art" tabindex="0" aria-label="Interactive sound sculpture. Drag or use arrow keys to rotate. Tap or press Space to pulse."></canvas>
+<span class="corner"></span><span class="corner"></span><span class="corner"></span><span class="corner"></span>
+</div>
+<div id="controls" role="group" aria-label="Visualizer controls">
+<button data-shape="0" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="5" ry="8" transform="rotate(40 12 12)"/></svg>Orbit</button>
+<button data-shape="1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12q5-16 10 0t10 0"/></svg>Wave</button>
+<button data-shape="2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 6C10 6 14 18 22 18M2 18C10 18 14 6 22 6M5 9v6m14-6v6"/></svg>Helix</button>
+<button id="motion" aria-label="Pause animation"></button>
+</div>
+</div>
+</section>
+</main>
+<footer><button id="soundShortcut" title="Open Sound Studio">Bloom</button><small>v17</small><span id="offline">Checking offline access…</span></footer>
+<dialog id="preferences" aria-labelledby="prefTitle">
+<div class="row"><h2 id="prefTitle">Settings</h2><button class="close" aria-label="Close settings">×</button></div>
+<fieldset id="sounds">
+<legend>Sound Studio</legend>
+<div class="studioIntro">Select a card to set your send sound. Press play to listen without switching.</div>
+<div id="toneList"></div>
+<template id="soundCard">
+  <div class="toneCard">
+    <label>
+      <span class="toneName"><input type="radio" name="tone"><strong></strong></span>
+      <span class="toneCaption"></span>
+      <span class="tonePlot" aria-hidden="true">
+        <svg viewBox="0 0 216 36" preserveAspectRatio="none"><path/></svg>
+        <svg viewBox="0 0 216 36" preserveAspectRatio="none"><path/></svg>
+      </span>
+      <span class="toneLength"></span>
+    </label>
+    <button type="button" class="tonePlay"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+  </div>
+</template>
+<div id="sampleStatus" role="status" aria-atomic="true"></div>
+<p id="voiceNote" hidden>Bankai previews the voice alone. Sending adds a quiet data signal. After acceptance, the receiver plays the rest of the line as its reply.</p>
+<p>Use v17 on both devices. If a chime is missed, try Fast · Desk.</p>
+</fieldset>
+<button id="diagnose">Run silent check</button>
+<p id="result" role="status">Checks the decoder without using your microphone or speaker.</p>
+<fieldset><legend>Accent colour</legend><div id="palette"></div></fieldset>
+<label class="row" for="remember">Message history<input type="checkbox" id="remember"></label>
+<p>When on, this browser keeps the last 20 accepted messages in plain text. Switching off clears the list.</p>
+<p id="storageState" role="status"></p>
+<button id="install" hidden>Install Airbeep</button>
+<p id="installHelp">To install, look for Install app or Add to Home screen in your browser menu.</p>
+<a href="./desk">Open the Receiver 6 desk test</a>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+<div class="row"><h2 id="helpTitle">How to share</h2><button class="close" aria-label="Close guide">×</button></div>
+<ol>
+<li>Open this page on both devices. Once loaded, you can turn off wireless connections. Keep both screens awake.</li>
+<li>On one device, tap <b>Receive</b> and allow the microphone. Keep only one receiver listening.</li>
+<li>Tap <b>Send</b> on the other device. Text, emoji and links fit up to 127 packed bytes. The counter shows the sound length. Allow the microphone when sending so it can hear the reply.</li>
+<li>The receiver checks the sound before offering <b>Accept</b> or <b>Decline</b>. Either choice plays a reply. Only Accept reveals the text.</li>
+<li>If confirmation is missing, check the other device before retrying. Retry on the phone first, then send again.</li>
+</ol>
+<p>Sound is public and unencrypted. Replies are matched to the transfer, but the other device’s identity is not verified. Airbeep processes microphone audio locally and doesn’t save recordings.</p>
+</dialog>
+<dialog id="log" aria-labelledby="historyTitle">
+<div class="row"><h2 id="historyTitle">On this device</h2><button class="close" aria-label="Close history">×</button></div>
+<div id="entries"></div><button id="clear">Clear history</button>
+</dialog>
+<script type="module" src="./app.mjs?v=17"></script>
+</body></html>
