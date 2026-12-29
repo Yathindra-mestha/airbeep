@@ -15,7 +15,7 @@ test('offline cache installs complete app and serves both pages with network off
       assert.equal(new URL(url).searchParams.get('build'),'airbeep-17')
       const path=new URL(url).pathname.slice(1)
       assert.notEqual(path,'desk.html','hosting redirects desk.html, so cache the final URL')
-      const name=['desk','pair','demo','lab'].includes(path)?path+'.html':path||'index.html'
+      const name=['desk','pair','demo','lab','about'].includes(path)?path+'.html':path||'index.html'
       return new Response(read(name),{headers:{'content-type':name.endsWith('mjs')?'text/javascript':'application/octet-stream'}})
     }}
   vm.runInNewContext(read('sw.js').toString(),context)
@@ -28,6 +28,7 @@ test('offline cache installs complete app and serves both pages with network off
   assert.ok(files.has(base+'sound-studio.mjs'))
   assert.ok(files.has(base+'sound-studio.css'))
   for(const path of ['rescue.css','rescue.mjs','troubleshoot.mjs'])assert.ok(files.has(base+path))
+  assert.match(await files.get(base+"about").clone().text(),/Inside a transmission/)
   const demo=await invoke('fetch',{request:{url:base+'demo',method:'GET',mode:'navigate'}})
   assert.match(await demo.clone().text(),/Single-device demo/)
   assert.ok(files.has(base+'demo-worker.mjs'))
@@ -35,7 +36,7 @@ test('offline cache installs complete app and serves both pages with network off
   assert.match(await lab.clone().text(),/Airbeep Lab/)
   assert.ok(files.has(base+'lab-worker.mjs'))
   for(const [url,file] of files){
-    if(!/\.mjs|html|css|\/(desk|demo|lab)$/.test(url)&&url!==base)continue
+    if(!/\.mjs|html|css|\/(desk|demo|lab|about)$/.test(url)&&url!==base)continue
     const source=await file.clone().text()
     for(const [,path] of source.matchAll(/(?:from |href=|src=|url\()['"]([.][^"']+)['"]/g)){
       assert.ok(files.has(new URL(path,url).href),'missing '+path)

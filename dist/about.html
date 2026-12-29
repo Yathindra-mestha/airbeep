@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Airbeep · About &amp; technology</title>
+<meta name="description" content="Trace a message through Airbeep’s audio encoder, explore the waveform and see real device results.">
+<link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./about.css">
+</head><body>
+<header><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14v4m5-9v14m6-19v24m6-18v12m5-8v4"/></svg>AIRBEEP</a><nav><a href="#inside">Technology</a><a href="#results">Results</a><a class="pill" href="./">Open app</a></nav><div id="progress"></div></header>
+<main>
+<section class="hero">
+<div><small>About Airbeep</small>
+<h1>Text travels<br>as <em>sound.</em></h1>
+<p>One speaker, one microphone. Airbeep turns a short message into a sound that another device can read, even when both are offline.</p>
+<a class="primary" href="#inside">Trace a message ↓</a></div>
+<figure><canvas id="art" aria-label="Animated sound rings. Move the pointer over the rings to bend them."></canvas>
+<figcaption><span>Move to bend the wave</span><button id="pause">Pause motion</button></figcaption></figure>
+</section>
+<section id="inside">
+<small>01 &nbsp; / &nbsp; Interactive walkthrough</small><h2>Inside a transmission</h2>
+<p>Type something and follow it through the real encoder and decoder. This simulation stays silent and uses no microphone.</p>
+<div class="console">
+<div class="entry"><label>Message<input id="draft" value="Hello World" dir="auto" autocomplete="off" spellcheck="false"></label><button class="primary" id="run">Run trace</button></div>
+<div class="row"><output id="fit"></output><button id="example">Try an emoji</button></div>
+<div id="stages" role="group" aria-label="Explore a processing step"><button>01 <b>Text</b></button><button>02 <b>Pack</b></button><button>03 <b>Sound</b></button><button>04 <b>Verify</b></button></div>
+<div class="scope"><canvas id="wave" aria-label="Amplitude of the generated Bloom sound"></canvas><div id="readout" dir="auto"></div></div>
+<input aria-label="Inspect time in the sound" type="range" id="time" min="0" max="750" value="375">
+<div class="row"><span id="caption"></span><output id="result" role="status"></output></div>
+<h3 id="heading"></h3><p id="explain"></p></div>
+<div class="row links"><a href="./demo">Try the full demo ↗</a><a href="./lab">Experiment with noise ↗</a></div>
+</section>
+<section id="results"><small>02 &nbsp; / &nbsp; Device tests</small><h2>What reached the phone?</h2>
+<p>Windows laptop speaker to OnePlus 15R in Brave, at desk distance. Pick a sound to inspect the recorded attempts.</p>
+<div id="tones" role="group" aria-label="Historical test sound"><button>Bloom</button><button>Dew</button><button>Drift</button><button>Bankai</button></div>
+<div class="numbers" aria-live="polite"><div><strong id="hits"></strong>Exact matches</div><div><strong id="speed"></strong>Time to verification</div></div>
+<div id="dots"></div><p id="note"></p>
+<details><summary>How was this measured?</summary><p>Timing starts at laptop playback and ends when the phone reports the original text and transfer ID over USB. It excludes setup, acceptance and the reply. These are historical runs on one device pair. Distance, room noise and speakers can change the outcome.</p></details>
+</section>
+<section><small>03 &nbsp; / &nbsp; Privacy</small><h2>What stays on your device?</h2>
+<details open><summary>Audio and messages</summary><p>The browser processes the audio locally. Airbeep sends no microphone recording or message to a server. Anyone nearby can record and decode a standard transfer. Keep passwords and private information out of it.</p></details>
+<details><summary>Offline access</summary><p>Load the app on both devices and wait for “Saved for offline use.” A service worker caches the app files. Keep both tabs open while sending and receiving.</p></details>
+<details><summary>History and verification</summary><p>Message history is off by default. If enabled, it keeps up to 20 entries in this browser. A checksum helps detect damage, but it cannot prove who sent a message.</p></details>
+</section></main>
+<footer><div><small>Built by</small><h3>Yathindra Mestha</h3></div><nav><a href="https://github.com/Yathindra-mestha">GitHub profile ↗</a><a class="pill" href="https://github.com/Yathindra-mestha/airbeep">Source code ↗</a></nav></footer>
+<script type="module" src="./about.mjs"></script></body></html>
