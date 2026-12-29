@@ -36,7 +36,7 @@ const issues={
   processing:['Audio processing stopped','Airbeep couldn’t finish reading the audio.','Run the silent check below.','Retry with other audio apps closed.'],
   rate:['Chime unavailable','This audio output doesn’t support the selected chime.','Try Fast · Softer once. Your saved sound stays the same.','Keep the other device listening.'],
   playback:['Playback interrupted','The sound didn’t finish normally.','Check your speaker output and media volume.','Keep the app open until playback finishes.'],
-  timeout:['No signal detected','No Airbeep start signal was detected in 30 seconds.','Check the sender’s speaker output and move the devices closer.','Tap Retry here first, then send once.'],
+  timeout:['No signal detected','No Airbeep start signal was detected before listening ended.','Check the sender’s speaker output and move the devices closer.','Tap Retry here first, then send once.'],
   silent:['No signal detected','The microphone level stayed near zero.','Check for mute and select the correct microphone.','Tap Retry here first and watch the mic meter while sending.'],
   invalid:['Couldn’t verify message','A signal arrived, but the message failed verification. No text was shown.','Place the devices closer with the microphone unobstructed.','Tap Retry here, then ask the sender to send once.'],
   partial:['Audio interrupted','The signal started but verification timed out.','Keep both tabs visible and the devices still.','Tap Retry here before sending again.'],

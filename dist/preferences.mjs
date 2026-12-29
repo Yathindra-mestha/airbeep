@@ -1,3 +1,4 @@
+import {hub} from './hub.mjs'
 import {soundStudio} from './sound-studio.mjs'
 const colours={Orange:'#ff821f',White:'#ededed',Pink:'#ff70ac',Cyan:'#2ee4d7',Purple:'#b996ff',Green:'#58de8b'}
 export function preferences($){
@@ -80,7 +81,7 @@ export function preferences($){
   const {style,stop,open}=soundStudio($,name=>write('sound12',name))
   $('preferences').addEventListener('close',stop)
   for(const close of document.querySelectorAll('.close'))close.onclick=()=>close.closest('dialog').close()
-  $('settings').onclick=$('soundShortcut').onclick=open
+  const options=hub($,read,write,open,stop)
   $('guide').onclick=()=>$('help').showModal()
-  return {style,save,stop}
+  return {style,save,stop,...options}
 }

@@ -1,0 +1,56 @@
+#preferences{width:900px;padding:0 22px;height:min(715px,92svh);max-height:94svh;overflow:hidden;--tint:color-mix(in srgb,var(--accent) 11%,#151516)}
+#preferences[open]{display:grid;grid-template-rows:auto minmax(0,1fr) 30px}
+#preferences::backdrop{background:#050407bf;backdrop-filter:blur(9px)}
+#preferences>.row:first-child{margin:0}
+#prefTitle{font-size:23px}
+#prefTitle:before{content:"";display:inline-block;width:8px;height:18px;background:var(--accent);margin-right:10px;border-radius:6px}
+#hubLayout{display:grid;grid-template-columns:196px minmax(0,1fr);min-height:0}
+#hubMenu,#hubContent{overflow:auto;scrollbar-width:thin;scrollbar-color:#575451 transparent;overscroll-behavior:contain}
+#hubMenu{padding:20px 14px 0 0;border-right:1px solid var(--line)}
+#hubMenu button{width:100%;justify-content:flex-start;font-size:15px;padding:0 12px;background:none;border:1px solid transparent;color:var(--muted);margin-bottom:5px;transition:background .2s,color .2s}
+#hubMenu button:hover{background:#222}
+#hubMenu svg{width:19px;height:19px;flex:none;transition:transform .25s}
+#hubMenu button:hover svg{transform:rotate(-9deg) scale(1.1)}
+#hubMenu [aria-pressed=true],#durations [aria-pressed=true]{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--accent)}
+#hubContent{padding:22px 12px 20px 26px}
+#hubContent h3{font-size:26px;letter-spacing:-1px;margin:0 0 20px}
+#hubContent a{display:block;margin:18px 0;color:var(--accent)}
+#hubContent label.row{padding:18px 0;margin:0;border-top:1px solid var(--line);line-height:1.4}
+#hubContent input[type=checkbox]{appearance:none;width:47px;height:27px;flex:none;margin:0;padding:3px;border:0;border-radius:22px;background:#545456;cursor:pointer;transition:background .2s}
+#hubContent input[type=checkbox]:before{content:"";display:block;background:white;border-radius:50%;width:21px;height:21px;transition:transform .2s}
+#hubContent input[type=checkbox]:checked{background:var(--accent)}
+#hubContent input[type=checkbox]:checked:before{transform:translateX(20px);background:#121212}
+#hubContent input:disabled{opacity:.4;cursor:default}
+#hubStatus{text-align:right;color:var(--accent);font-size:13px}
+#durations{display:flex;gap:6px}
+#durations button{padding:0 6px}
+#look{display:grid;align-items:center;grid-template-columns:42% 58%;background:radial-gradient(ellipse at 80% 70%,var(--tint),transparent 75%),#090909;border:1px solid var(--line);padding:24px;border-radius:18px;height:155px;color:var(--accent)}
+#look span{font:bold 11px monospace;letter-spacing:1.4px;align-self:end}
+#look b{font-size:clamp(21px,4vw,34px);letter-spacing:-1px;align-self:start;margin-top:5px;color:white}
+#bars{display:flex;align-items:center;justify-content:space-between;height:100%;grid-area:1/2/3/3}
+#bars i{width:1.45%;border-radius:8px;background:currentColor;box-shadow:0 0 13px currentColor}
+#palette button{max-width:68px;transition:transform .2s}
+#palette button:hover{transform:translateY(-3px)}
+#preferences :focus-visible{outline:2px solid white;outline-offset:-3px}
+body.hub-large :is(dialog p,dialog label.row,#status,#text,#hubMenu button,.studioIntro,#sounds p,#result,#toneList strong){font-size:19px;line-height:1.45}
+body.hub-contrast{--muted:#fff;--line:#969696}
+body.hub-contrast :is(button,.toneCard,textarea){border-color:#aaa}
+body.hub-contrast :is(dialog p,.studioIntro,.toneCaption){color:white}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #bars i{animation:hubBeat 1.25s ease-in-out infinite alternate}
+ body:not(.still) [data-pane]{animation:hubEnter .24s ease-out}
+}
+@keyframes hubBeat{to{transform:scaleY(.32);opacity:.65}}
+@keyframes hubEnter{from{opacity:.3;transform:translateY(7px)}}
+@media(max-width:730px){
+ #preferences{padding:0 12px}
+ #hubLayout{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}
+ #hubMenu{display:grid;grid-template-columns:repeat(4,1fr);padding:6px 0;border:0;gap:3px;max-height:30svh}
+ #hubMenu button,body.hub-large #hubMenu button{font-size:clamp(10px,2.9vw,14px);flex-direction:column;gap:4px;justify-content:center;padding:4px 0;margin:0;min-height:52px;border-radius:10px}
+ #hubContent{padding:14px 4px}
+ #look{padding:14px;height:114px}
+ #hubContent h3{font-size:23px;margin-bottom:12px}
+ #toneList{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:370px){#hubMenu{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:470px) and (max-width:730px){#hubMenu{max-height:24svh}#hubMenu button{min-height:42px}#preferences>.row:first-child{padding:0}}

@@ -13,6 +13,7 @@ export function studio($){
   function ping(){pulse=paused?0:1;wake()}
   function pause(value){
     paused=value
+    $('artMotion').checked=!paused
     document.body.classList.toggle('still',paused)
     motion.setAttribute('aria-label',paused?'Play animation':'Pause animation')
     motion.title=motion.getAttribute('aria-label')
@@ -20,8 +21,10 @@ export function studio($){
     pulse=0
     wake()
   }
-  pause(paused)
-  motion.onclick=()=>pause(!paused)
+  const motionSetting=$('artMotion')
+  pause(motionSetting.dataset.saved ? motionSetting.dataset.saved==='off' : paused)
+  motionSetting.onchange=()=>pause(!motionSetting.checked)
+  motion.onclick=()=>motionSetting.click()
   reduced.onchange=()=>pause(reduced.matches)
   const stage=$('stage'),reset=$('resetArt')
   function position(){
@@ -174,14 +177,14 @@ export function studio($){
       stage.dataset.preview=value===1?'send':value===2?'receive':''
       wake()
     },
-    state(value){
+    state(value,listeningTime=30){
       if(value!=='waiting')playback=null
       preview=null
       stage.dataset.preview=''
       reset.hidden=!touched||value!=='home'
       if(state!==value){
         clearInterval(timer)
-        const seconds=value==='listening'?30:value==='waiting'?45:0
+        const seconds=value==='listening'?listeningTime:value==='waiting'?45:0
         $('clock').hidden=!seconds
         if(seconds){
           deadline=performance.now()+seconds*1000

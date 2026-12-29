@@ -19,7 +19,7 @@ const line=dialogue($('dialogue'),visual.playback)
 $('preferences').addEventListener('toggle',()=>{if($('preferences').open)line.stop()})
 const draft=composer($,prefs.style,n=>visual.type(n))
 $('preferences').addEventListener('close',()=>draft.refresh())
-const flow=transfer({play,listen,show,onPlayback:visual.playback,style:prefs.style,save:prefs.save,
+const flow=transfer({listeningTime:prefs.listeningTime,ending:prefs.ending,play,listen,show,onPlayback:visual.playback,style:prefs.style,save:prefs.save,
   level:rms=>{$('inputLevel').value=Math.max(0,1+Math.log10(Math.max(rms,1e-5))/5)}})
 $('diagnose').onclick=async()=>{
   prefs.stop()
@@ -78,7 +78,7 @@ function show(state,data={}){
   $('compose').hidden=!writing
   received.clear()
   if(home||state==='sent'||state==='declined')input.value=''
-  visual.state(state)
+  visual.state(state,prefs.listeningTime())
   wave.classList.toggle('active',busy)
   $('settings').disabled=$('soundShortcut').disabled=$('guide').disabled=$('history').disabled=busy||state==='incoming'
   const title=(a,b,c)=>{
@@ -108,7 +108,7 @@ function show(state,data={}){
   }else if(state==='setup'){
     title('Microphone','Starting…',data.sending?'Allow microphone access to hear the reply.':'Allow microphone access to listen for a message.')
   }else if(state==='listening'){
-    title('Receive','Listening…','Tap Send on the other device within 30 seconds. Keep this screen open.')
+    title('Receive','Listening…','Tap Send on the other device within '+prefs.listeningTime()+' seconds. Keep this screen open.')
   }else if(state==='checking'){
     title('Receive','Checking sound…','Keep the devices still until the sound finishes.')
   }else if(state==='playing'){
@@ -116,6 +116,7 @@ function show(state,data={}){
   }else if(state==='waiting'){
     title('Microphone on','Waiting for a reply',data.unclear?'A reply was unclear. Still listening for a matching response.':'Ask the receiver to accept or decline. Listening for up to 45 seconds.')
   }else if(state==='incoming'){
+    prefs.vibrate()
     title('Incoming '+data.kind.toLowerCase(),'Accept this message?','The sender’s identity is unknown. Your choice plays a short reply.'+(data.bankai?' Accept to hear the rest of the Bankai line.':''))
     button('Decline',()=>flow.decide(false))
     button('Accept',()=>flow.decide(true),true)

@@ -7,7 +7,7 @@ import {measurements,diagnosis} from './troubleshoot.mjs'
 const bankaiTag=0xba
 const tagged=id=>id>>>24===bankaiTag
 
-export function transfer({listen,play,style,show,onPlayback,level=()=>{},save=()=>{},clock=globalThis}){
+export function transfer({listeningTime=()=>30,ending=()=>true,listen,play,style,show,onPlayback,level=()=>{},save=()=>{},clock=globalThis}){
   let current, pending, retry, accepted
   function stop(){
     const a=current
@@ -80,7 +80,7 @@ export function transfer({listen,play,style,show,onPlayback,level=()=>{},save=()
         if(!sending){
           a.phase='listening'
           show('listening')
-          a.wait(30000,()=>failure('timeout',again))
+          a.wait(listeningTime()*1000,()=>failure('timeout',again))
           return
         }
         a.phase='playing'
@@ -115,7 +115,7 @@ export function transfer({listen,play,style,show,onPlayback,level=()=>{},save=()
         }
         stop()
         pending=value
-        show('incoming',{kind:identify(value.text).kind,...(tagged(value.id)?{bankai:true}:{})})
+        show('incoming',{kind:identify(value.text).kind,...(tagged(value.id)&&ending()?{bankai:true}:{})})
       }
     })
     try{a.mount(listen(onEvent,error,sending?'reply':'message'))}catch(e){error(e)}
@@ -133,13 +133,13 @@ export function transfer({listen,play,style,show,onPlayback,level=()=>{},save=()
       const finish=a.guard(ok=>{
         stop()
         if(!ok)retry=respond
-        show(allow?'received':'rejected',{text:accepted,failed:!ok,bankai:bankai&&allow&&ok})
+        show(allow?'received':'rejected',{text:accepted,failed:!ok,bankai:bankai&&ending()&&allow&&ok})
       })
       a.cancel=()=>finish(false)
-      show('responding',{allow,bankai:bankai&&allow,text:accepted})
+      show('responding',{allow,bankai:bankai&&ending()&&allow,text:accepted})
       a.wait(6500,a.cancel)
       const tone=style()
-      try{a.mount(play(reply,()=>finish(true),a.cancel,bankai&&allow?'continuation':bankai&&tone==='bankai'?'bloom':tone,onPlayback))}catch{a.cancel()}
+      try{a.mount(play(reply,()=>finish(true),a.cancel,bankai&&ending()&&allow?'continuation':bankai&&tone==='bankai'?'bloom':tone,onPlayback))}catch{a.cancel()}
     }
     respond()
   }

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./sound-studio.css">
 <link rel="stylesheet" href="./rescue.css">
 <link rel="stylesheet" href="./polish.css">
+<link rel="stylesheet" href="./hub.css">
 </head>
 <body data-screen="home">
 <header>
@@ -86,7 +87,10 @@
 <footer><button id="soundShortcut" title="Open Sound Studio">Bloom</button><small>v17</small><span id="offline">Checking offline access…</span></footer>
 <dialog id="preferences" aria-labelledby="prefTitle">
 <div class="row"><h2 id="prefTitle">Settings</h2><button class="close" aria-label="Close settings">×</button></div>
-<fieldset id="sounds">
+<div id="hubLayout">
+<div id="hubMenu" role="group" aria-label="Settings categories"></div>
+<div id="hubContent">
+<div data-pane="Sound"><fieldset id="sounds">
 <legend>Sound Studio</legend>
 <div class="studioIntro">Select a card to set your send sound. Press play to listen without switching.</div>
 <div id="toneList"></div>
@@ -108,15 +112,43 @@
 <p id="voiceNote" hidden>Bankai previews the voice alone. Sending adds a quiet data signal. After acceptance, the receiver plays the rest of the line as its reply.</p>
 <p>Use v17 on both devices. If a chime is missed, try Fast · Desk.</p>
 </fieldset>
+</div>
+<div data-pane="Diagnostics" hidden><h3>Diagnostics</h3>
+<p id="capabilities"></p>
 <button id="diagnose">Run silent check</button>
 <p id="result" role="status">Checks the decoder without using your microphone or speaker.</p>
+<a href="./desk">Open the Receiver 6 desk test ↗</a></div>
+<div data-pane="Appearance" hidden>
+<h3>Appearance</h3>
+<div id="look"><span>LIVE PREVIEW</span><b id="colourName"></b><div id="bars" aria-hidden="true"></div></div>
 <fieldset><legend>Accent colour</legend><div id="palette"></div></fieldset>
+<label class="row">Animate sound sculpture<input id="artMotion" type="checkbox"></label>
+</div>
+<div data-pane="Receiving" hidden><h3>Receiving</h3>
+<p>How long should Airbeep listen for the start of a message?</p>
+<div id="durations" role="group" aria-label="Listening time"><button>15 s</button><button>30 s</button><button>60 s</button></div>
+<p id="durationNote" role="status"></p>
+<label class="row">Play Bankai ending on acceptance<input id="ending" type="checkbox"></label>
+<p>Switch off for a short confirmation instead. You always choose Accept or Decline.</p></div>
+<div data-pane="Accessibility" hidden><h3>Accessibility</h3>
+<label class="row">Larger reading text<input id="large" type="checkbox"></label>
+<label class="row">Higher contrast<input id="contrast" type="checkbox"></label>
+<label class="row">Vibrate on incoming message<input id="buzz" type="checkbox"></label>
+<p id="buzzHelp"></p></div>
+<div data-pane="Privacy" hidden><h3>Privacy</h3>
 <label class="row" for="remember">Message history<input type="checkbox" id="remember"></label>
 <p>When on, this browser keeps the last 20 accepted messages in plain text. Switching off clears the list.</p>
 <p id="storageState" role="status"></p>
+<button id="manageLog">View or clear history</button>
+<p>Nearby listeners can decode transmissions. Keep private information out of messages.</p></div>
+<div data-pane="About" hidden><h3>Airbeep · v17</h3>
+<p id="offlineCopy"></p>
 <button id="install" hidden>Install Airbeep</button>
 <p id="installHelp">To install, look for Install app or Add to Home screen in your browser menu.</p>
-<a href="./desk">Open the Receiver 6 desk test</a>
+<a href="./about">About &amp; technology ↗</a>
+<a href="https://github.com/Yathindra-mestha/airbeep" target="_blank" rel="noopener">GitHub ↗</a>
+</div></div></div>
+<div id="hubStatus" role="status"></div>
 </dialog>
 <dialog id="help" aria-labelledby="helpTitle">
 <div class="row"><h2 id="helpTitle">How to share</h2><button class="close" aria-label="Close guide">×</button></div>
