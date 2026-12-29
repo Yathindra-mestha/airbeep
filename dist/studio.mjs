@@ -13,6 +13,7 @@ export function studio($){
   function ping(){pulse=paused?0:1;wake()}
   function pause(value){
     paused=value
+    document.body.classList.toggle('still',paused)
     motion.setAttribute('aria-label',paused?'Play animation':'Pause animation')
     motion.title=motion.getAttribute('aria-label')
     motion.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor">'+(paused?'<path d="M7 4l12 8-12 8z"/>':'<path d="M8 5v14m8-14v14" stroke-width="3"/>')+'</svg>'
@@ -22,14 +23,41 @@ export function studio($){
   pause(paused)
   motion.onclick=()=>pause(!paused)
   reduced.onchange=()=>pause(reduced.matches)
+  const stage=$('stage'),reset=$('resetArt')
+  function position(){
+    const b=modes[mode]
+    if(!b.offsetWidth)return
+    $('selection').style.width=b.offsetWidth+'px'
+    $('selection').style.transform='translateX('+b.offsetLeft+'px)'
+  }
+  new ResizeObserver(position).observe($('controls'))
+  function moved(){
+    touched=true
+    $('hint').hidden=true
+    reset.hidden=state!=='home'
+  }
+  function restore(){
+    angle=tilt=dx=dy=0
+    touched=false
+    reset.hidden=true
+    $('hint').hidden=state!=='home'
+    ping()
+  }
+  reset.onclick=()=>{restore();canvas.focus({preventScroll:true})}
   modes.forEach((button,i)=>button.onclick=()=>{
+    preview=null
     mode=i
+    position()
     modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===mode)))
     ping()
   })
   canvas.onpointerdown=e=>{
-    touched=true
-    $('hint').hidden=true
+    if(state==='home'&&!paused){
+      const rect=canvas.getBoundingClientRect(),ring=$('gesture')
+      ring.style.left=e.clientX-rect.left+'px'
+      ring.style.top=e.clientY-rect.top+'px'
+      ring.animate([{opacity:1,transform:'scale(.25)'},{opacity:0,transform:'scale(4)'}],{duration:600,easing:'ease-out'})
+    }
     drag={x:e.clientX,y:e.clientY}
     canvas.setPointerCapture(e.pointerId)
     ping()
@@ -37,6 +65,7 @@ export function studio($){
   canvas.onpointermove=e=>{
     const box=canvas.getBoundingClientRect()
     if(drag){
+      moved()
       angle+=(e.clientX-drag.x)*5/box.width
       tilt+=(e.clientY-drag.y)*4/box.height
       drag={x:e.clientX,y:e.clientY}
@@ -51,8 +80,9 @@ export function studio($){
   canvas.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter','Home'].includes(e.key))return
     e.preventDefault()
-    if(e.key==='Home')angle=tilt=0
-    else if(e.key==='ArrowLeft')angle-=.22
+    if(e.key==='Home')return restore()
+    moved()
+    if(e.key==='ArrowLeft')angle-=.22
     else if(e.key==='ArrowRight')angle+=.22
     else if(e.key==='ArrowUp')tilt-=.22
     else if(e.key==='ArrowDown')tilt+=.22
@@ -139,17 +169,28 @@ export function studio($){
   }
   return {
     playback(clock){if(!paused){playback=clock;wake()}},
-    preview(value){preview=value;wake()},
+    preview(value){
+      preview=value
+      stage.dataset.preview=value===1?'send':value===2?'receive':''
+      wake()
+    },
     state(value){
       if(value!=='waiting')playback=null
       preview=null
+      stage.dataset.preview=''
+      reset.hidden=!touched||value!=='home'
       if(state!==value){
         clearInterval(timer)
         const seconds=value==='listening'?30:value==='waiting'?45:0
         $('clock').hidden=!seconds
         if(seconds){
           deadline=performance.now()+seconds*1000
-          const tick=()=>$('clock').textContent=Math.max(0,Math.ceil((deadline-performance.now())/1000))+'s left'
+          const tick=()=>{
+            const left=Math.max(0,(deadline-performance.now())/1000)
+            $('clock').textContent=Math.ceil(left)+'s left'
+            $('clock').style.setProperty('--remaining',left/seconds*360+'deg')
+            $('clock').classList.toggle('ending',left<=5)
+          }
           tick()
           timer=setInterval(tick,250)
         }
@@ -157,6 +198,7 @@ export function studio($){
       state=value
       $('hint').hidden=touched||state!=='home'
       $('controls').hidden=state!=='home'
+      if(state==='home')position()
       $('stage').classList.toggle('live',state==='listening'||state==='waiting')
       if(!paused)$('panel').animate([{opacity:.32,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})
       ping()

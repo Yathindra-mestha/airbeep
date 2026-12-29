@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./studio.css">
 <link rel="stylesheet" href="./sound-studio.css">
 <link rel="stylesheet" href="./rescue.css">
+<link rel="stylesheet" href="./polish.css">
 </head>
 <body data-screen="home">
 <header>
@@ -67,11 +68,14 @@
 <div id="wave">
 <div id="stage">
 <div id="hint">Drag to shape</div>
+<button id="resetArt" hidden aria-label="Reset sculpture rotation" title="Reset rotation">↺ Reset</button>
+<div id="gesture" aria-hidden="true"></div>
+<div id="beacon" aria-hidden="true"><i></i><i></i><i></i></div>
 <canvas id="art" tabindex="0" aria-label="Interactive sound sculpture. Drag or use arrow keys to rotate. Tap or press Space to pulse."></canvas>
 <span class="corner"></span><span class="corner"></span><span class="corner"></span><span class="corner"></span>
 </div>
 <div id="controls" role="group" aria-label="Visualizer controls">
-<button data-shape="0" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="5" ry="8" transform="rotate(40 12 12)"/></svg>Orbit</button>
+<span id="selection" aria-hidden="true"></span><button data-shape="0" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="5" ry="8" transform="rotate(40 12 12)"/></svg>Orbit</button>
 <button data-shape="1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12q5-16 10 0t10 0"/></svg>Wave</button>
 <button data-shape="2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 6C10 6 14 18 22 18M2 18C10 18 14 6 22 6M5 9v6m14-6v6"/></svg>Helix</button>
 <button id="motion" aria-label="Pause animation"></button>

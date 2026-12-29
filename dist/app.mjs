@@ -53,6 +53,11 @@ function button(name,fn,main=false){
   }
   btn.append(name)
   btn.onclick=fn
+  btn.onpointermove=e=>{
+    if(e.pointerType!=='mouse')return
+    const rect=btn.getBoundingClientRect()
+    btn.style.setProperty('--spot',e.clientX-rect.left+'px '+(e.clientY-rect.top)+'px')
+  }
   actions.append(btn)
   return btn
 }
@@ -91,6 +96,8 @@ function show(state,data={}){
     choices.forEach((choice,i)=>{
       choice.onpointerenter=e=>{if(e.pointerType==='mouse')visual.preview(i+1)}
       choice.onpointerleave=()=>visual.preview(null)
+      choice.onfocus=()=>{if(choice.matches(':focus-visible'))visual.preview(i+1)}
+      choice.onblur=()=>visual.preview(null)
     })
   }else if(writing){
     title('Send','Write a message','Keep one receiver listening. Your microphone will listen for its reply.')

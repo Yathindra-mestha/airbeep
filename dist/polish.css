@@ -1,0 +1,70 @@
+/* Keep the visual controls separate from the audio clock. */
+:root{--glow:color-mix(in srgb,var(--accent) 24%,transparent)}
+header nav{min-width:0}
+header nav a,header nav button,.draftTools button,.receivedTools button{transition:color .2s,background-color .2s,transform .2s,border-color .2s}
+nav a:focus-visible,button:focus-visible,summary:focus-visible,#art:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#art:focus-visible{outline-offset:-5px;border-radius:24px}
+#settings svg{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#settings:is(:hover,:focus-visible) svg{transform:rotate(60deg);color:var(--accent)}
+#labLink:hover,#aboutLink:hover,#tryDemo:hover,.draftTools button:hover{color:var(--accent)}
+#actions button{position:relative;overflow:hidden;isolation:isolate;transition:transform .22s,box-shadow .25s,border-color .2s,filter .2s}
+#actions button:before{content:'';position:absolute;inset:0;background:radial-gradient(140px circle at var(--spot,50% 50%),#ffffff28,transparent);pointer-events:none;opacity:0;transition:opacity .2s}
+#actions button:enabled:hover:before{opacity:1}
+#actions .main:enabled:hover{box-shadow:0 9px 32px -9px var(--glow)}
+#actions button:enabled:active,.receivedTools button:active,#controls button:active{transform:scale(.96)}
+#controls{position:relative;isolation:isolate;max-width:100%}
+#controls [data-shape]{position:relative}
+#controls button[aria-pressed=true]{background:transparent}
+#selection{position:absolute;left:0;top:5px;bottom:5px;background:color-mix(in srgb,var(--accent) 13%,#151517);border:1px solid var(--glow);border-radius:30px;pointer-events:none;transition:transform .32s cubic-bezier(.2,.9,.25,1.15),width .28s}
+#resetArt{position:absolute;z-index:2;top:0;right:10%;min-height:40px;padding:0 12px;font-size:13px;border-radius:22px;color:var(--accent);background:#17171ae6;border-color:var(--glow)}
+#gesture{width:58px;height:58px;margin:-29px;position:absolute;border-radius:50%;border:1px solid var(--accent);opacity:0;pointer-events:none;box-shadow:0 0 16px var(--glow)}
+#beacon{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#beacon i{position:absolute;height:76%;aspect-ratio:1;border:1px solid var(--accent);border-radius:50%;opacity:0}
+.corner{transition:opacity .2s,transform .3s}
+#stage:is([data-preview=send],[data-preview=receive]) .corner{opacity:1;transform:scale(1.35)}
+#meter:not([hidden]){display:flex;align-items:center;gap:10px;max-width:405px;font-size:14px;padding:13px 16px;border:1px solid var(--line);border-radius:16px;background:#151516}
+#inputLevel{flex:1;min-width:24px;height:16px}
+#clock{margin:0;display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+#clock:before{content:'';height:17px;width:17px;background:conic-gradient(currentColor var(--remaining),#414146 0);mask:radial-gradient(transparent 46%,black 49%);border-radius:50%}
+#clock.ending{color:#ff9985}
+.draftBox{transition:box-shadow .25s,border-color .25s}
+.draftBox:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 9%,transparent)}
+#compose:has(.over) .draftBox{border-color:#ff8777}
+#soundTime:not(:empty){color:var(--accent);font-family:monospace}
+#receivedCard{border-color:#335448}
+body:is([data-screen=received],[data-screen=sent]) #eyebrow{color:#79e9b7}
+body:is([data-screen=received],[data-screen=sent]) #eyebrow:before{clip-path:none;background:transparent;line-height:14px}
+#offline.ready{color:#b4d5c3}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) :is(#stage.live,#stage[data-preview=send],#stage[data-preview=receive]) #beacon i{animation:sonar 2.6s ease-out infinite}
+ body:not(.still) #stage[data-preview=receive] #beacon i{animation-direction:reverse}
+ body:not(.still) #beacon i:nth-child(2){animation-delay:-.86s!important}
+ body:not(.still) #beacon i:nth-child(3){animation-delay:-1.73s!important}
+ body:not(.still) dialog[open]{animation:lift .25s ease-out}
+ body:not(.still) #receivedCard:not([hidden]),body:not(.still) #offline.ready{animation:lift .32s ease-out}
+ body:not(.still) #actions .main:enabled{animation:ready .36s ease-out}
+ body:not(.still)[data-screen=home] #actions .main:hover svg{animation:launch .55s ease-out}
+}
+@keyframes launch{40%{transform:translate(5px,-5px);opacity:0}41%{transform:translate(-5px,5px);opacity:0}}
+@keyframes sonar{0%{transform:scale(.5);opacity:0}35%{opacity:.36}100%{transform:scale(1.23);opacity:0}}
+@keyframes lift{from{opacity:0;translate:0 9px}}
+@keyframes ready{from{box-shadow:0 0 0 0 var(--glow)}to{box-shadow:0 0 0 10px transparent}}
+@media(max-width:850px){#meter{margin-inline:auto}#controls button{min-height:40px}#resetArt{top:-6px}#panel{min-width:0}}
+@media(max-width:600px){
+ header{flex-wrap:wrap;gap:5px;padding-inline:4vw}
+ header nav{gap:4px}#guide{width:36px;padding:0}
+ body[data-screen=home] #labLink{padding:0 5px}
+ #controls button{padding-inline:8px}
+ #controls #motion{margin-left:4px}
+ #actions button{border-radius:16px}
+}
+@media(max-width:390px){
+ #controls button{padding-inline:6px}
+ #controls svg{width:16px}
+ #controls #motion{width:32px}
+ .logo{font-size:17px}
+ body[data-screen=home] nav{gap:2px}
+}
+@media(max-width:345px){#controls [data-shape] svg{display:none}#controls button{padding-inline:10px}}
+body.still :is(#selection,#settings svg,.corner,#actions button,#actions button svg){transition:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

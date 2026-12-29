@@ -79,7 +79,11 @@ export function receiver($,open=launch){
       if(generation!==current)return
       try{
         await navigator.clipboard.writeText(text)
-        if(generation===current)notice.textContent='Copied to clipboard.'
+        if(generation===current){
+          notice.textContent='Copied to clipboard.'
+          copy.textContent='✓ Copied'
+          setTimeout(()=>{if(generation===current)copy.textContent=view.copy},1800)
+        }
       }catch{
         if(generation!==current)return
         const range=document.createRange()
