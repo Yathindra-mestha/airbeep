@@ -151,7 +151,7 @@ test('setup failure occurs before delivery and offers a targeted fix',()=>{
     assert.equal(issue.uncertain,false)
   }
 })
-test('one-time Fast fallback keeps the saved tone and never starts automatically',()=>{
+test('manual retry keeps the saved tone and never starts automatically',()=>{
   const chosen=[]
   let issue
   const a=transfer({style:()=> 'bankai',show:(state,data)=>{if(state==='error')issue=data},
@@ -160,7 +160,6 @@ test('one-time Fast fallback keeps the saved tone and never starts automatically
   assert.equal(issue.code,'rate')
   assert.equal(issue.uncertain,false)
   assert.deepEqual(chosen,['bankai'])
-  a.retryFast()
   a.retry()
-  assert.deepEqual(chosen,['bankai','gentle','bankai'])
+  assert.deepEqual(chosen,['bankai','bankai'])
 })

@@ -174,3 +174,4 @@ body[data-screen=received] #actions{width:100%}
 #dialogue{width:100%;margin:0 0 15px;min-height:48px;border:1px solid #843448;color:#ffe1e5;background:#33131d;font-size:15px}
 #dialogue[data-active=true]{background:linear-gradient(90deg,#82253d var(--spoken,0%),#33131d var(--spoken,0%))}
 nav #aboutLink{display:none}body[data-screen=home] #aboutLink{display:inline-flex;color:var(--muted);text-decoration:none;font-size:14px;padding:12px 4px}#aboutLink:hover{color:var(--accent)}
+#nearbyLink{display:none}body[data-screen=home] #nearbyLink{display:inline-flex;color:var(--accent);vertical-align:middle;font-weight:700;font-size:15px;margin:18px 12px 0 0}@media(max-width:850px){body[data-screen=home] #nearbyLink{margin-top:6px}}

@@ -1,8 +1,6 @@
 import {bankaiVoice} from './bankai-voice.mjs'
 // Original notification envelopes are mixed with quiet phase variations in the audible band.
 export const tones={
-  fast:['Fast · Desk','The familiar Airbeep signal'],
-  gentle:['Fast · Softer','The familiar signal at a lower level'],
   dew:['Dew','Two light, rising drops'],
   bloom:['Bloom','A warm, rounded chime'],
   bankai:['Bankai','Japanese voice with a crimson burst'],
@@ -20,11 +18,6 @@ export function savedTone(){
   return 'bloom'
 }
 export function colourSignal(samples,rate,style,frameLength=0){
-  if(style==='fast')return samples
-  if(style==='gentle'){
-    for(let i=0;i<samples.length;i++)samples[i]*=.65
-    return samples
-  }
   const speech=style==='bankai'?bankaiVoice(rate):null
   const fullFrame=frameLength>64
   if(speech&&frameLength>28){

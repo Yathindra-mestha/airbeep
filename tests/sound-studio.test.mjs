@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import {soundLength,previewPlayer,waveform} from '../dist/sound-studio.mjs'
 import {tones,savedTone} from '../dist/tones.mjs'
 
-test('all six sounds have distinct preview plots and accurate send durations',()=>{
+test('all four sounds have distinct preview plots and accurate send durations',()=>{
   const names=Object.keys(tones)
-  assert.deepEqual(names.sort(),['bankai','bloom','dew','drift','fast','gentle'])
-  assert.equal(new Set(names.map(waveform)).size,6)
+  assert.deepEqual(names.sort(),['bankai','bloom','dew','drift'])
+  assert.equal(new Set(names.map(waveform)).size,4)
   for(const name of names){
-    assert.equal(soundLength(name),['fast','gentle'].includes(name)?'0.279–0.669 s':'0.75 s')
+    assert.equal(soundLength(name),'0.75 s')
     assert.match(waveform(name),/^(M\d+ \d+v\d+){54}$/)
   }
 })
@@ -53,12 +53,12 @@ test('switching cancels earlier audio and ignores its late clock or end signal',
 test('failed, finished and dismissed previews reset and release exactly once',()=>{
   let errors=0,released=0
   const player=previewPlayer((_,failed)=>{if(failed)errors++},(_,done,fail,name)=>{
-    if(name==='fast')throw Error('Audio unavailable')
+    if(name==='dew')throw Error('Audio unavailable')
     if(name==='bloom')done()
     if(name==='drift')fail()
     return ()=>released++
   })
-  for(const name of ['fast','bloom','drift','gentle'])player.toggle(name,()=>{})
+  for(const name of ['dew','bloom','drift','bankai'])player.toggle(name,()=>{})
   player.stop()
   player.stop()
   assert.equal(released,3)

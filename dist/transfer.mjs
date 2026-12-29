@@ -145,7 +145,7 @@ export function transfer({listeningTime=()=>30,ending=()=>true,listen,play,style
   }
   return {home,send,receive,decide,
     retry(){if(!current)retry?.()},
-    retryFast(){if(!current)retry?.('gentle')},
+
     interrupt(reason){
       if(!current)return
       if(current.cancel)return current.cancel()

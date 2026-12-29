@@ -12,10 +12,10 @@ test('offline cache installs complete app and serves both pages with network off
     caches:{open:async()=>cache,keys:async()=>[]},
     fetch:async url=>{
       assert.ok(online)
-      assert.equal(new URL(url).searchParams.get('build'),'airbeep-17-native1')
+      assert.equal(new URL(url).searchParams.get('build'),'airbeep-17-nearby1')
       const path=new URL(url).pathname.slice(1)
       assert.notEqual(path,'desk.html','hosting redirects desk.html, so cache the final URL')
-      const name=['desk','pair','demo','lab','about'].includes(path)?path+'.html':path||'index.html'
+      const name=['nearby','desk','pair','demo','lab','about'].includes(path)?path+'.html':path||'index.html'
       return new Response(read(name),{headers:{'content-type':name.endsWith('mjs')?'text/javascript':'application/octet-stream'}})
     }}
   vm.runInNewContext(read('sw.js').toString(),context)
@@ -51,7 +51,7 @@ test('offline cache installs complete app and serves both pages with network off
   }
   let status
   await invoke('message',{data:'check-files',ports:[{postMessage:v=>status=v}]})
-  assert.equal(status,'airbeep-17-native1')
+  assert.equal(status,'airbeep-17-nearby1')
   files.delete(base+'transfer.mjs')
   await invoke('message',{data:'check-files',ports:[{postMessage:v=>status=v}]})
   assert.equal(status,false)

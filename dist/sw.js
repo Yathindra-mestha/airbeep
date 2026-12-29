@@ -1,5 +1,5 @@
-const version='airbeep-17-native1'
-const assets=['./','./about','./about.css','./about.mjs','./app.mjs?v=17','./studio.css','./polish.css','./native.css','./hub.css','./hub.mjs','./bankai.mjs','./bankai-voice.mjs','./playback.mjs','./studio.mjs','./screen.css','./style.css','./audio.mjs','./signal.mjs','./long-code.mjs','./chime.mjs','./tones.mjs','./fast.mjs','./diagnose.mjs',
+const version='airbeep-17-nearby1'
+const assets=['./','./nearby','./nearby.css','./nearby.mjs','./discovery.mjs','./about','./about.css','./about.mjs','./app.mjs?v=17','./studio.css','./polish.css','./native.css','./hub.css','./hub.mjs','./bankai.mjs','./bankai-voice.mjs','./playback.mjs','./studio.mjs','./screen.css','./style.css','./audio.mjs','./signal.mjs','./long-code.mjs','./chime.mjs','./tones.mjs','./fast.mjs','./diagnose.mjs',
   './pair','./pair.mjs','./pair-code.mjs','./compact.mjs','./composer.mjs','./content.mjs','./receiver.mjs',
   './sound-studio.mjs','./sound-studio.css',
   './demo','./demo.css','./demo.mjs','./demo-engine.mjs','./demo-worker.mjs','./demo-wave.mjs',

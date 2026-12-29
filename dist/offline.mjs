@@ -1,4 +1,4 @@
-const build='airbeep-17-native1'
+const build='airbeep-17-nearby1'
 const handoff='airbeep.updateDraft'
 const instructions={
   Android:['Open Airbeep in Brave or Chrome.','Open ⋮ and choose Install app or Add to Home screen.','Confirm, then launch Airbeep from the new icon.'],

@@ -67,7 +67,7 @@ export function rescue($,style){
         result.textContent='Testing a sample message and reply…'
         timer=setTimeout(()=>{
           try{
-            silentCheck(code==='rate'?'gentle':style())
+            silentCheck(style())
             result.textContent='Sample message and reply decoded locally. Speakers and microphone still need a live test.'
           }catch{
             result.textContent='Local check failed. Check for an update before trying again.'

@@ -255,7 +255,7 @@ export function chimeReader(rate,report,mode){
     if(!data||data[0]<9||data[0]>data.length-1||data.slice(1+data[0]).some(Boolean))return
     const payload=data.slice(1,data[0]-3)
     if(checksum(payload)!==new DataView(data.buffer,data.byteOffset).getUint32(data[0]-3))return
-    const value=unpack(payload,mode==='paired')
+    const value=unpack(payload,mode==='paired',mode==='nearby')
     if(value&&((mode==='reply')===(typeof value.accepted==='boolean')))return value
   }
   return chunk=>{

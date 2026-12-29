@@ -47,6 +47,16 @@ export function pack(packet){
     bytes.set(packet.sealed,5)
     return bytes
   }
+  if(packet.nearby){
+    const {content,compressed}=prepare(packet.text)
+    if(content.length>maxBytes-1||!content.length)throw Error('Invalid discovery message')
+    const bytes=new Uint8Array(capacity(content.length+1)+5)
+    new DataView(bytes.buffer).setUint32(0,packet.id)
+    bytes[4]=0
+    bytes[5]=content.length+(compressed?128:0)
+    bytes.set(content,6)
+    return bytes
+  }
   const reply=typeof packet.accepted==='boolean'
   const {content,compressed}=reply?{content:new Uint8Array()}:prepare(packet.text)
   if(!Number.isInteger(packet.id)||packet.id<0||packet.id>0xffffffff)throw Error('Invalid transfer ID')
@@ -57,7 +67,7 @@ export function pack(packet){
   bytes.set(content,5)
   return bytes
 }
-export function unpack(bytes,paired=false){
+export function unpack(bytes,paired=false,nearby=false){
   const id=new DataView(bytes.buffer,bytes.byteOffset,bytes.length).getUint32(0)
   const code=bytes[4]
   if(paired){
@@ -67,6 +77,12 @@ export function unpack(bytes,paired=false){
   if(bytes.length===5){
     if(code===241||code===242)return {id,accepted:code===242}
     return
+  }
+  if(nearby){
+    const n=bytes[5]&127
+    if(code!==0||!n||capacity(n+1)!==bytes.length-5||bytes.slice(6+n).some(Boolean))return
+    const content=bytes.slice(6,6+n)
+    try{return {id,text:decoder.decode(bytes[5]&128?expand(content):content),nearby:true}}catch{return}
   }
   const length=code&127
   if(!length || capacity(length)!==bytes.length-5 || bytes.slice(5+length).some(Boolean))return

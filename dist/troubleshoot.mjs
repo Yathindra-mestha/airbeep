@@ -34,7 +34,7 @@ const issues={
   ended:['Microphone disconnected','The audio input stopped.','Reconnect the microphone or select another input.','Close any other app using the microphone.'],
   stalled:['Microphone stalled','The browser stopped supplying audio.','Check that the selected microphone is still connected.','Keep Brave in the foreground and retry.'],
   processing:['Audio processing stopped','Airbeep couldn’t finish reading the audio.','Run the silent check below.','Retry with other audio apps closed.'],
-  rate:['Chime unavailable','This audio output doesn’t support the selected chime.','Try Fast · Softer once. Your saved sound stays the same.','Keep the other device listening.'],
+  rate:['Chime unavailable','This audio output doesn’t support the selected chime.','Try a different audio output and retry.','Keep the other device listening.'],
   playback:['Playback interrupted','The sound didn’t finish normally.','Check your speaker output and media volume.','Keep the app open until playback finishes.'],
   timeout:['No signal detected','No Airbeep start signal was detected before listening ended.','Check the sender’s speaker output and move the devices closer.','Tap Retry here first, then send once.'],
   silent:['No signal detected','The microphone level stayed near zero.','Check for mute and select the correct microphone.','Tap Retry here first and watch the mic meter while sending.'],

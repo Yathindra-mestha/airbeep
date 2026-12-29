@@ -5,7 +5,7 @@ import {scenePreview} from './bankai.mjs'
 
 export const colours={
   bloom:'#ff9a55',dew:'#5dd6ef',drift:'#b89afa',
-  bankai:'#ff647a',fast:'#f3cb69',gentle:'#75dfbf'
+  bankai:'#ff647a'
 }
 export function soundLength(name){
   const seconds=n=>Number(duration(n,name).toFixed(3))
@@ -25,8 +25,7 @@ export function waveform(name){
     for(let j=start;j<end;j++)sum+=audio[j]*audio[j]
     return Math.sqrt(sum/(end-start))
   })
-  // Both Fast modes use the same signal. Keep their relative level visible.
-  const peak=referencePeak(name,levels)
+  const peak=Math.max(.00001,...levels)
   const path=levels.map((level,i)=>{
     const half=Math.round(15*(level/peak)**.78)+1
     return 'M'+(4*i+2)+' '+(18-half)+'v'+2*half
@@ -34,17 +33,6 @@ export function waveform(name){
   plots.set(name,path)
   return path
 }
-let fastPeak
-function referencePeak(name,levels){
-  if(name==='gentle'){
-    if(!fastPeak)waveform('fast')
-    return fastPeak
-  }
-  const peak=Math.max(.00001,...levels)
-  if(name==='fast')fastPeak=peak
-  return peak
-}
-
 // Cancel pending AudioContext starts as well as active audio and visual frames.
 export function previewPlayer(update,output=play){
   let active=null

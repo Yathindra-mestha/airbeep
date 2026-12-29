@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nearby · Airbeep</title><link rel="stylesheet" href="./nearby.css"><link rel="icon" href="./icon-192.png"></head>
+<body><header><a href="./">‹ &nbsp; AIRBEEP</a><span>DISCOVERY &nbsp; / &nbsp; BETA</span></header>
+<main><div id="radar" aria-hidden="true"><div></div><b>▂▅▇▃▆▂</b></div>
+<h1>Find nearby devices</h1><p id="info">Open Nearby on both devices. Start a scan, then announce each receiver by sound.</p>
+<div id="start"><button id="scan">Scan for receivers</button><button id="host">Make me visible</button></div>
+<div id="setup" hidden><label for="name">Public nickname</label><input id="name" maxlength="22" autocomplete="off"><button id="announce">Announce for 60 seconds</button></div>
+<div id="list"></div>
+<details id="manual" hidden><summary>Missing a device? Enter its code</summary>
+<label for="token">8 characters on the receiver</label><input id="token" autocomplete="off" maxlength="8" placeholder="A1B2C3D4"><button id="choose">Use code</button></details>
+<div id="write" hidden><label for="text">Message</label><textarea id="text" rows="3" dir="auto"></textarea><small id="size"></small><button id="send">Send by sound</button></div>
+<div id="consent" hidden><button id="yes">Accept</button><button id="no">Decline</button></div>
+<div id="result" hidden dir="auto"></div>
+<p id="status" role="status"></p><small id="time"></small>
+<button id="again" hidden>Announce again</button><button id="back" hidden>Cancel</button>
+<aside>Public sound · Compare the code on both screens. Names and codes can be copied. Anyone nearby can decode messages. Keep private information out.</aside></main>
+<script type="module" src="./nearby.mjs"></script></body></html>

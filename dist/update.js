@@ -23,7 +23,7 @@ async function refresh(){
         ch.port1.onmessage=e=>{clearTimeout(timeout);ch.port1.close();resolve(e.data)}
         current.postMessage('check-files',[ch.port2])
       })
-      if(version==='airbeep-17-native1'){
+      if(version==='airbeep-17-nearby1'){
         location.replace('./')
         return
       }

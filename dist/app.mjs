@@ -143,7 +143,7 @@ function show(state,data={}){
     title(data.sending?'Send · Draft kept':'Receive · Recovery',data.title,data.detail)
     button(data.sending?'Discard':'Back',flow.home)
     if(data.sending)button('Edit',compose)
-    const retry=data.canRetry?button(data.code==='rate'?'Try Fast':data.uncertain?'Resend':'Retry',data.code==='rate'?flow.retryFast:flow.retry,true):null
+    const retry=data.canRetry?button(data.uncertain?'Resend':'Retry',flow.retry,true):null
     recovery.open(data,retry)
   }
   if(busy&&state!=='responding')button('Stop',()=>data.sending||state==='playing'||state==='waiting'?flow.interrupt('stop'):flow.home())
