@@ -8,11 +8,11 @@ test('offline cache installs complete app and serves both pages with network off
   const files=new Map(),handlers={}
   let online=true
   const cache={put:(key,value)=>files.set(key,value),match:key=>files.get(key)}
-  const context={URL, self:{skipWaiting:async()=>{},registration:{scope:base},clients:{claim(){}},addEventListener:(name,f)=>handlers[name]=f},
+  const context={URL,Response, self:{skipWaiting:async()=>{},registration:{scope:base},clients:{claim(){}},addEventListener:(name,f)=>handlers[name]=f},
     caches:{open:async()=>cache,keys:async()=>[]},
     fetch:async url=>{
       assert.ok(online)
-      assert.equal(new URL(url).searchParams.get('build'),'airbeep-17')
+      assert.equal(new URL(url).searchParams.get('build'),'airbeep-17-native1')
       const path=new URL(url).pathname.slice(1)
       assert.notEqual(path,'desk.html','hosting redirects desk.html, so cache the final URL')
       const name=['desk','pair','demo','lab','about'].includes(path)?path+'.html':path||'index.html'
@@ -23,6 +23,13 @@ test('offline cache installs complete app and serves both pages with network off
   await invoke('install')
   await invoke('activate')
   online=false
+  for(const [fields,expected] of [[{text:'A & B + 🌊 #1'},'A & B + 🌊 #1'],[{url:'https://example.org/?a=1&b=2',title:'test'},'https://example.org/?a=1&b=2'],[{},null]]){
+    const redirect=await invoke('fetch',{request:new Request(base+'share-in',{method:'POST',body:new URLSearchParams(fields)})})
+    assert.equal(redirect.status,303)
+    const dest=new URL(redirect.headers.get('location'))
+    assert.equal(dest.search,'')
+    assert.equal(dest.hash,expected?'#draft='+encodeURIComponent(expected):'#paste')
+  }
   const cached=await invoke('fetch',{request:{url:base,method:'GET',mode:'navigate'}})
   assert.match(await cached.clone().text(),/Sound Studio/)
   assert.ok(files.has(base+'sound-studio.mjs'))
@@ -44,7 +51,7 @@ test('offline cache installs complete app and serves both pages with network off
   }
   let status
   await invoke('message',{data:'check-files',ports:[{postMessage:v=>status=v}]})
-  assert.equal(status,'airbeep-17')
+  assert.equal(status,'airbeep-17-native1')
   files.delete(base+'transfer.mjs')
   await invoke('message',{data:'check-files',ports:[{postMessage:v=>status=v}]})
   assert.equal(status,false)

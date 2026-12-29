@@ -80,7 +80,7 @@ function show(state,data={}){
   if(home||state==='sent'||state==='declined')input.value=''
   visual.state(state,prefs.listeningTime())
   wave.classList.toggle('active',busy)
-  $('settings').disabled=$('soundShortcut').disabled=$('guide').disabled=$('history').disabled=busy||state==='incoming'
+  $('offline').disabled=$('settings').disabled=$('soundShortcut').disabled=$('guide').disabled=$('history').disabled=busy||state==='incoming'
   const title=(a,b,c)=>{
     $('eyebrow').textContent=a
     $('title').textContent=b
@@ -153,4 +153,4 @@ document.addEventListener('visibilitychange',()=>{
 })
 window.addEventListener('pagehide',()=>{prefs.stop();flow.home()})
 flow.home()
-offline($)
+offline($,compose)

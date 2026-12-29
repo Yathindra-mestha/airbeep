@@ -1,5 +1,5 @@
-const version='airbeep-17'
-const assets=['./','./about','./about.css','./about.mjs','./app.mjs?v=17','./studio.css','./polish.css','./hub.css','./hub.mjs','./bankai.mjs','./bankai-voice.mjs','./playback.mjs','./studio.mjs','./screen.css','./style.css','./audio.mjs','./signal.mjs','./long-code.mjs','./chime.mjs','./tones.mjs','./fast.mjs','./diagnose.mjs',
+const version='airbeep-17-native1'
+const assets=['./','./about','./about.css','./about.mjs','./app.mjs?v=17','./studio.css','./polish.css','./native.css','./hub.css','./hub.mjs','./bankai.mjs','./bankai-voice.mjs','./playback.mjs','./studio.mjs','./screen.css','./style.css','./audio.mjs','./signal.mjs','./long-code.mjs','./chime.mjs','./tones.mjs','./fast.mjs','./diagnose.mjs',
   './pair','./pair.mjs','./pair-code.mjs','./compact.mjs','./composer.mjs','./content.mjs','./receiver.mjs',
   './sound-studio.mjs','./sound-studio.css',
   './demo','./demo.css','./demo.mjs','./demo-engine.mjs','./demo-worker.mjs','./demo-wave.mjs',
@@ -38,6 +38,18 @@ self.addEventListener('message',event=>{
   })())
 })
 self.addEventListener('fetch',event=>{
+  if(event.request.method==='POST' && event.request.url===new URL('share-in',self.registration.scope).href){
+    event.respondWith((async()=>{
+      const target=new URL(self.registration.scope)
+      try{
+        const form=await event.request.formData()
+        const value=form.get('url')||form.get('text')||form.get('title')
+        target.hash=typeof value==='string'&&value.length&&value.length<=8192?'draft='+encodeURIComponent(value):'paste'
+      }catch{target.hash='paste'}
+      return Response.redirect(target.href,303)
+    })())
+    return
+  }
   if(event.request.method!=='GET')return
   const url=new URL(event.request.url)
   const root=new URL(self.registration.scope)

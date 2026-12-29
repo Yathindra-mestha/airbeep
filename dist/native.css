@@ -1,0 +1,52 @@
+#launch{display:none}
+@media(display-mode:standalone),(display-mode:fullscreen){
+ header{padding-top:calc(14px + env(safe-area-inset-top))}
+ body{overscroll-behavior-y:contain}
+ @media(prefers-reduced-motion:no-preference){
+  #launch{position:fixed;inset:0;z-index:99;display:grid;place-items:center;pointer-events:none;background:#0d0c0b;animation:liftOff .72s forwards}
+  #launch div{display:grid;justify-items:center;gap:17px;font:italic 900 28px Arial;letter-spacing:-1px}
+  #launch img{border-radius:22px;box-shadow:0 0 70px #ff821f44;animation:beepIn .52s both}
+  #launch i{height:3px;width:120px;background:var(--accent);border-radius:10px;animation:beepIn .6s both}
+ }
+}
+@keyframes beepIn{from{opacity:0;transform:scale(.4)}}
+@keyframes liftOff{0%,65%{opacity:1}100%{opacity:0;visibility:hidden}}
+#offline{font:inherit;white-space:normal;justify-content:flex-end;padding:0 4px}
+#offline:after{content:'›';font-size:20px}
+#offline:before{flex:none}
+#native{width:480px;max-width:94vw;padding:0 22px 20px;background:#141415;overscroll-behavior:contain}
+#native::backdrop{background:#060504cc;backdrop-filter:blur(9px)}
+#native>.row{position:sticky;top:0;background:#141415;padding:12px 0;z-index:1;margin-bottom:4px}
+#nativeTitle{font-size:21px;letter-spacing:-.7px;margin:0}
+#localCard{display:flex;align-items:center;gap:18px;background:radial-gradient(circle at 10% 40%,color-mix(in srgb,var(--glow) 14%,transparent),transparent 70%),#101011;border:1px solid var(--line);padding:20px 16px;border-radius:20px;--glow:var(--accent)}
+#localCard[data-state=ready]{--glow:#62e8a6}
+#localRing{position:relative;display:grid;place-items:center;width:70px;height:70px;flex:none}
+#localRing img{border-radius:14px}
+#localRing:after{content:'';position:absolute;inset:0;border:2px solid var(--glow);border-radius:50%;box-shadow:0 0 18px color-mix(in srgb,var(--glow) 18%,transparent)}
+#localCard[data-state=checking] #localRing:after{border-left-color:transparent}
+#network{font:bold 11px monospace;letter-spacing:2px;color:var(--glow)}
+#localState{display:block;font-size:18px;margin:5px 0}
+#localDetail,#native p,#native li{font-size:14px;color:var(--muted);line-height:1.5}
+.nativeActions,#platforms{display:flex;gap:6px;margin:14px 0}
+#native button{padding:0 9px;font-size:14px;border-radius:12px}
+#native h3{margin:0 0 14px;letter-spacing:-.5px}
+#installArea,#native details{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+#native [aria-pressed=true],#native #install{background:var(--accent);color:#111}
+#native ol{list-style:none;counter-reset:item;padding:0}
+#native li{position:relative;counter-increment:item;padding:3px 0 8px 35px}
+#native li:before{content:counter(item);position:absolute;left:0;top:2px;text-align:center;line-height:24px;width:24px;background:#262526;border-radius:50%;color:var(--accent);font-weight:bold}
+#native summary{cursor:pointer;color:var(--accent);font-weight:bold;padding-bottom:6px}
+#native p:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #localCard[data-state=checking] #localRing:after{animation:localSpin .85s linear infinite}
+ #steps li{animation:hubEnter .28s backwards}
+ #steps li:nth-child(2){animation-delay:.05s}
+ #steps li:nth-child(3){animation-delay:.1s}
+ #native[open]{animation:hubEnter .2s}
+}
+@keyframes localSpin{to{transform:rotate(360deg)}}
+@media(max-width:480px){
+ #native{margin:auto auto 0;max-width:100%;border-radius:24px 24px 0 0;padding:0 15px calc(18px + env(safe-area-inset-bottom));max-height:93svh}
+ #localCard{gap:12px;padding:16px 12px}
+ #nativeTitle{font-size:19px}
+}

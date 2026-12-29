@@ -14,8 +14,12 @@
 <link rel="stylesheet" href="./rescue.css">
 <link rel="stylesheet" href="./polish.css">
 <link rel="stylesheet" href="./hub.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Airbeep">
+<link rel="stylesheet" href="./native.css">
 </head>
 <body data-screen="home">
+<div id="launch" aria-hidden="true"><div><img src="./icon-192.png" alt="" width="76" height="76"><b>AIRBEEP</b><i></i></div></div>
 <header>
 <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 14v4m5-9v16m6-19v24m6-18v16m5-8v4"/></svg>AIRBEEP</div>
 <nav aria-label="Tools">
@@ -84,7 +88,7 @@
 </div>
 </section>
 </main>
-<footer><button id="soundShortcut" title="Open Sound Studio">Bloom</button><small>v17</small><span id="offline">Checking offline access…</span></footer>
+<footer><button id="soundShortcut" title="Open Sound Studio">Bloom</button><small>v17</small><button id="offline" aria-haspopup="dialog" title="Installation, offline access and updates">Checking offline access…</button></footer>
 <dialog id="preferences" aria-labelledby="prefTitle">
 <div class="row"><h2 id="prefTitle">Settings</h2><button class="close" aria-label="Close settings">×</button></div>
 <div id="hubLayout">
@@ -143,12 +147,24 @@
 <p>Nearby listeners can decode transmissions. Keep private information out of messages.</p></div>
 <div data-pane="About" hidden><h3>Airbeep · v17</h3>
 <p id="offlineCopy"></p>
-<button id="install" hidden>Install Airbeep</button>
-<p id="installHelp">To install, look for Install app or Add to Home screen in your browser menu.</p>
+<button id="openNative">Installation &amp; updates ↗</button>
+
 <a href="./about">About &amp; technology ↗</a>
 <a href="https://github.com/Yathindra-mestha/airbeep" target="_blank" rel="noopener">GitHub ↗</a>
 </div></div></div>
 <div id="hubStatus" role="status"></div>
+</dialog>
+<dialog id="native" aria-labelledby="nativeTitle">
+<div class="row"><h2 id="nativeTitle">Airbeep on this device</h2><button class="close" aria-label="Close app details">×</button></div>
+<div id="localCard"><div id="localRing"><img src="./icon-192.png" alt="" width="46" height="46"></div>
+<div><small id="network"></small><strong id="localState" role="status"></strong><span id="localDetail"></span></div></div>
+<div class="nativeActions"><button id="recheck">Check files</button><button id="upgrade">Check updates</button></div>
+<p id="upgradeNote" role="status"></p>
+<div id="installArea"><h3>Keep Airbeep close</h3><button id="install" hidden>Install Airbeep</button>
+<p id="installHelp"></p>
+<div id="platforms" role="group" aria-label="Installation instructions"><button>Android</button><button>iPhone</button><button>Desktop</button></div>
+<ol id="steps"></ol></div>
+<details><summary>Share from another app</summary><p>On supported Android browsers, install Airbeep, then share text or a link and choose Airbeep. Review the draft and tap Send. If Airbeep is missing, copy the text and use Paste in Send.</p></details>
 </dialog>
 <dialog id="help" aria-labelledby="helpTitle">
 <div class="row"><h2 id="helpTitle">How to share</h2><button class="close" aria-label="Close guide">×</button></div>
